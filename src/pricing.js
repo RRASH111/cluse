@@ -1,10 +1,25 @@
 // Per-model pricing for Claude Code usage. USD per 1,000,000 tokens.
-// ── EDIT THESE if rates change. Cache multipliers below are Anthropic standard. ──
+// Source: https://platform.claude.com/docs/en/about-claude/pricing (base input/output only;
+// cache rates are derived from the standard multipliers below).
+// ── EDIT THESE if rates change. Keep specific ids before generic ones (substring match). ──
 const PRICES = {
-  'claude-opus-4-8':   { input: 15,  output: 75 },
-  'claude-sonnet-4-6': { input: 3,   output: 15 },
-  'claude-haiku-4-5':  { input: 1,   output: 5  },
-  'claude-fable-5':    { input: 10,  output: 50 },
+  // Frontier
+  'claude-fable-5':    { input: 10,   output: 50 },
+  'claude-mythos-5':   { input: 10,   output: 50 },
+  // Opus
+  'claude-opus-4-8':   { input: 5,    output: 25 },
+  'claude-opus-4-7':   { input: 5,    output: 25 },
+  'claude-opus-4-6':   { input: 5,    output: 25 },
+  'claude-opus-4-5':   { input: 5,    output: 25 },
+  'claude-opus-4-1':   { input: 15,   output: 75 },
+  'claude-opus-4-0':   { input: 15,   output: 75 },
+  // Sonnet
+  'claude-sonnet-4-6': { input: 3,    output: 15 },
+  'claude-sonnet-4-5': { input: 3,    output: 15 },
+  'claude-sonnet-4-0': { input: 3,    output: 15 },
+  // Haiku
+  'claude-haiku-4-5':  { input: 1,    output: 5  },
+  'claude-haiku-3-5':  { input: 0.8,  output: 4  },
 };
 // Fallback for any model id we don't recognise.
 const DEFAULT_PRICE = { input: 3, output: 15 };

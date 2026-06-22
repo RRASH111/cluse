@@ -8,15 +8,15 @@ test('decodeFolder pulls the project name', () => {
 });
 
 test('costOf prices input/output/cache with multipliers', () => {
-  // opus: input 15, output 75 per Mtok. cache read 0.1x, write5m 1.25x.
+  // opus 4.8: input 5, output 25 per Mtok. cache read 0.1x, write5m 1.25x.
   const c = costOf('claude-opus-4-8', {
     input_tokens: 1_000_000,
     output_tokens: 1_000_000,
     cache_read_input_tokens: 1_000_000,
     cache_creation: { ephemeral_5m_input_tokens: 1_000_000, ephemeral_1h_input_tokens: 0 },
   });
-  // 15 + 75 + (15*0.1) + (15*1.25) = 15 + 75 + 1.5 + 18.75 = 110.25
-  assert.ok(Math.abs(c - 110.25) < 1e-6, `got ${c}`);
+  // 5 + 25 + (5*0.1) + (5*1.25) = 5 + 25 + 0.5 + 6.25 = 36.75
+  assert.ok(Math.abs(c - 36.75) < 1e-6, `got ${c}`);
 });
 
 test('parseAll dedups and aggregate sums to a sane billed range', (t) => {
